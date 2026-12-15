@@ -1,0 +1,32 @@
+enable
+configure terminal
+hostname SW-C5
+no ip domain-lookup
+enable secret apex123
+interface vlan 1
+ ip address 192.168.5.2 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.5.1
+interface FastEthernet0/1
+ description Uplink to R5 Gi0/0
+ no shutdown
+ exit
+interface FastEthernet0/2
+ description Access point AP-C5
+ no shutdown
+ exit
+interface FastEthernet0/3
+ description PC5-1
+ no shutdown
+ exit
+interface FastEthernet0/4
+ description PC5-2
+ no shutdown
+ exit
+interface FastEthernet0/5
+ description PC5-3
+ no shutdown
+ exit
+end
+write memory

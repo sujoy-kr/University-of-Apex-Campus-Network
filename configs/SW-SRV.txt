@@ -1,0 +1,28 @@
+enable
+configure terminal
+hostname SW-SRV
+no ip domain-lookup
+enable secret apex123
+interface vlan 1
+ ip address 192.168.10.5 255.255.255.192
+ no shutdown
+ exit
+ip default-gateway 192.168.10.1
+interface FastEthernet0/1
+ description Uplink to R1 Gi0/1
+ no shutdown
+ exit
+interface FastEthernet0/2
+ description DHCP-Server
+ no shutdown
+ exit
+interface FastEthernet0/3
+ description DNS-Server
+ no shutdown
+ exit
+interface FastEthernet0/4
+ description Web-Server
+ no shutdown
+ exit
+end
+write memory

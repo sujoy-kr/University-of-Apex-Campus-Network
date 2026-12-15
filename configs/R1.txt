@@ -1,0 +1,47 @@
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+enable secret apex123
+service password-encryption
+banner motd #University of Apex - R1 (Campus 1) - Authorized access only#
+line console 0
+ logging synchronous
+ exit
+!
+interface GigabitEthernet0/0
+ description LAN - Campus 1
+ ip address 192.168.1.1 255.255.255.0
+ ip helper-address 192.168.10.2
+ no shutdown
+ exit
+interface GigabitEthernet0/1
+ description Server Room LAN
+ ip address 192.168.10.1 255.255.255.192
+ no shutdown
+ exit
+interface Serial0/0/0
+ description Link to R2
+ ip address 192.168.100.1 255.255.255.252
+ clock rate 64000
+ no shutdown
+ exit
+interface Serial0/0/1
+ description Link to R6
+ ip address 192.168.100.22 255.255.255.252
+ clock rate 64000
+ no shutdown
+ exit
+!
+router ospf 1
+ router-id 192.168.1.1
+ passive-interface GigabitEthernet0/0
+ passive-interface GigabitEthernet0/1
+ network 192.168.1.0 0.0.0.255 area 0
+ network 192.168.10.0 0.0.0.63 area 0
+ network 192.168.100.0 0.0.0.3 area 0
+ network 192.168.100.20 0.0.0.3 area 0
+ exit
+!
+end
+write memory

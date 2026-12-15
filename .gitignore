@@ -1,0 +1,25 @@
+# Packet Tracer backups and autosaves
+*.pka~
+*.pkt.bak
+*.pkz.bak
+~*.pkt
+*.pts
+
+# Microsoft Office temp / lock files
+~$*
+*.tmp
+
+# Editable report sources are not tracked; the PDF in report/ is the published copy
+*.docx
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Private material (course handouts, submission copies)
+submission/
+private/
+Mini project*.pdf
